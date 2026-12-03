@@ -1,7 +1,8 @@
 import { isIP } from "net";
 
-// Confirmar o valor com a VTEX antes de publicar. Use o hops-collector para medir.
-export const TRUSTED_PROXY_HOPS = 1;
+// Medido no preview (sfj-47b66e9--newstore.preview.vtex.app): 3 proxies depois do IP do cliente.
+// Medir de novo em produção antes de publicar: a cadeia pode ser diferente.
+export const TRUSTED_PROXY_HOPS = 3;
 
 export const parseForwardedFor = (forwardedFor?: string | null) =>
   (forwardedFor ?? "")
