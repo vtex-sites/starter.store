@@ -5,14 +5,14 @@
 // Nunca envie Cookie, Authorization ou outros headers de sessão: só a lista abaixo.
 import {
   getClientIp,
+  getClientIpByHops,
   parseForwardedFor,
   TRUSTED_PROXY_HOPS,
 } from "../../utils/getClientIp";
 
 // URL do túnel ngrok do hops-collector. Muda a cada reinício do ngrok.
 // O token vem de process.env.HOPS_COLLECTOR_TOKEN e nunca vai para o git.
-const HOPS_COLLECTOR_URL =
-  "https://2cdd-177-34-110-158.ngrok-free.app/collect";
+const HOPS_COLLECTOR_URL = "https://2cdd-177-34-110-158.ngrok-free.app/collect";
 
 const PROXY_HEADERS = [
   "x-forwarded-for",
@@ -41,10 +41,12 @@ const debugForwardedHeaders = async (_root: unknown, args: Args, ctx: Ctx) => {
   const xForwardedFor = captured["x-forwarded-for"] ?? null;
   const hops = parseForwardedFor(xForwardedFor);
   const trustedProxyHops =
-    Number.isInteger(args.trustedProxyHops) && Number(args.trustedProxyHops) >= 0
+    Number.isInteger(args.trustedProxyHops) &&
+    Number(args.trustedProxyHops) >= 0
       ? Number(args.trustedProxyHops)
       : TRUSTED_PROXY_HOPS;
-  const clientIp = getClientIp(xForwardedFor, trustedProxyHops) ?? null;
+  const clientIp = getClientIpByHops(xForwardedFor, trustedProxyHops) ?? null;
+  const clientIpByRange = getClientIp(xForwardedFor) ?? null;
 
   let forwarded = false;
 
@@ -63,6 +65,7 @@ const debugForwardedHeaders = async (_root: unknown, args: Args, ctx: Ctx) => {
         hops,
         trustedProxyHops,
         clientIp,
+        clientIpByRange,
       }),
       signal: AbortSignal.timeout(3000),
     });
@@ -71,7 +74,14 @@ const debugForwardedHeaders = async (_root: unknown, args: Args, ctx: Ctx) => {
     forwarded = false;
   }
 
-  return { xForwardedFor, hops, trustedProxyHops, clientIp, forwarded };
+  return {
+    xForwardedFor,
+    hops,
+    trustedProxyHops,
+    clientIp,
+    clientIpByRange,
+    forwarded,
+  };
 };
 
 export default { Mutation: { debugForwardedHeaders } };

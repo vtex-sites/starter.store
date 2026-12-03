@@ -7,8 +7,10 @@ type HopsDebugResult {
   hops: [String!]!
   "Número de proxies confiáveis usado no cálculo."
   trustedProxyHops: Int!
-  "IP escolhido por getClientIp com esse número de hops."
+  "IP escolhido contando hops (método antigo, usa trustedProxyHops)."
   clientIp: String
+  "IP escolhido pelas faixas de proxy confiáveis (getClientIp novo, sem contar hops)."
+  clientIpByRange: String
   "true se o hops-collector recebeu os headers."
   forwarded: Boolean!
 }
