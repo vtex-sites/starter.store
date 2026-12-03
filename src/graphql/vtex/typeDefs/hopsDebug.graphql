@@ -1,0 +1,21 @@
+# TEMPORARIO: resolver de teste para medir TRUSTED_PROXY_HOPS. Remover antes de publicar.
+
+type HopsDebugResult {
+  "Valor bruto do header X-Forwarded-For recebido pelo servidor."
+  xForwardedFor: String
+  "O header separado por vírgula, na ordem em que chegou."
+  hops: [String!]!
+  "Número de proxies confiáveis usado no cálculo."
+  trustedProxyHops: Int!
+  "IP escolhido por getClientIp com esse número de hops."
+  clientIp: String
+  "true se o hops-collector recebeu os headers."
+  forwarded: Boolean!
+}
+
+extend type Mutation {
+  debugForwardedHeaders(
+    note: String
+    trustedProxyHops: Int
+  ): HopsDebugResult!
+}
