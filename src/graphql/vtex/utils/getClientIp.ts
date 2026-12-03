@@ -1,8 +1,8 @@
 import { isIP } from "net";
 
-// Medido no preview (sfj-47b66e9--newstore.preview.vtex.app): 3 proxies depois do IP do cliente.
-// Medir de novo em produção antes de publicar: a cadeia pode ser diferente.
-export const TRUSTED_PROXY_HOPS = 3;
+// Medido em storeframework.vtex.app (24 amostras): 4 proxies depois do IP do cliente.
+// O preview do starter (sfj-*.preview.vtex.app) tem 3. Medir de novo em outro domínio antes de usar.
+export const TRUSTED_PROXY_HOPS = 4;
 
 export const parseForwardedFor = (forwardedFor?: string | null) =>
   (forwardedFor ?? "")
