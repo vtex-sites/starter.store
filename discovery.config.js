@@ -94,6 +94,7 @@ module.exports = {
     cypressVersion: 12,
     enableFaststoreMyAccount: false,
     optimizedFonts: true, 
+    mainLandmark: true,
   },
 
   vtexHeadlessCms: {
